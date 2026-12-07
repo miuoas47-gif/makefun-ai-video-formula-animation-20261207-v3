@@ -105,6 +105,30 @@ shot, or the shot is re-rendered. No exceptions, no "close enough".
   Blind pass (sound only): the story must read with no picture.
   Fail either one = re-cut, not re-render.
 
+3.5 FAILURE MODES & FIXES (diagnose before re-rolling)
+  1. CHARACTER DRIFT - symptom: face, palette or outfit changes
+     between shots. Cause: the bible was not pasted verbatim, or
+     the seed was re-rolled. Fix: paste the per-shot sheet
+     verbatim, keep one seed per character, regenerate the
+     reference sheet first.
+  2. VOICE/TIMING SLIP - symptom: a line lands early or late, the
+     pace wanders between shots. Cause: SFX placed "about" a
+     timecode, no timing map. Fix: put every cue on a timecode,
+     sound leads the cut by 2 frames, lock the script before
+     any shot is generated.
+  3. MUDDY MIX - symptom: dialogue buried under music, ambience
+     swamps the voice. Cause: music not ducked, stems baked into
+     one file. Fix: duck music -6 dB under voice, mix the four
+     stems separately, master at -14 LUFS, true peak -1 dBTP.
+  4. OVER-SHARPENED EXPORT - symptom: crunchy edges, halos,
+     banding in gradients. Cause: upscale or sharpen per shot,
+     a different LUT per shot. Fix: upscale once at the end,
+     one LUT and one grain level (5%) for the whole video.
+  5. HANDS & PROPS BREAK - symptom: extra fingers, merged props,
+     floating objects. Cause: hands and prop side not named in
+     the shot prompt. Fix: name hands and prop side in every
+     prompt; reject any frame that fails the hands check in 3.2.
+
 ------------------------------------------------------------
 WORKED EXAMPLE - "Pip Finds the Last Lantern" (12 s, 4 shots)
 ------------------------------------------------------------
